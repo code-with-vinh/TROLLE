@@ -1,5 +1,9 @@
 # TROLLE
 
+> Đây là bản công khai của một dự án nhóm. Dự án được phát triển trong repo gốc của nhóm
+> với khoảng 170 commit, hoàn thành tháng 7/2026. Lịch sử commit không được đưa sang,
+> nên repo này chỉ chứa mã nguồn ở phiên bản cuối.
+
 Ứng dụng quản lý công việc theo phương pháp Kanban, xây dựng theo kiến trúc microservices. Nhóm tạo board, chia cột, giao thẻ công việc, trao đổi trong thẻ và nhận thông báo khi có thay đổi liên quan.
 
 ## Tính năng
