@@ -1,0 +1,38 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: ${USERS_DB_URL:jdbc:postgresql://localhost:5432/users_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+
+jwt:
+  secret: ${JWT_SECRET:dGhpcyBpcyBhIHNlY3JldCBrZXkgdGhhdCBpcyBsb25nIGVub3VnaA==}
+  expiration: 86400000
+
+auth:
+  app-base-url: ${APP_BASE_URL:http://localhost:8080}
+  frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:3000}
+  token:
+    email-verification-ttl: 24h
+    reset-password-ttl: 15m
+    refresh-token-ttl: 7d
+  rate-limit:
+    login:
+      max-requests: 5000
+      window: 1m
+    refresh:
+      max-requests: 20
+      window: 1m
+    stale-entry-ttl: 10m
+  cleanup:
+    enabled: true
+    expired-refresh-token-interval: 6h
+
+management:
+  health:
+    mail:
+      enabled: false

@@ -1,0 +1,23 @@
+# discovery-server đọc config cục bộ (KHÔNG dùng config-server)
+# vì nó phải lên trước khi các service khác đăng ký
+server:
+  port: 8761
+
+spring:
+  application:
+    name: discovery-server
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false   # Server không tự đăng ký với chính nó
+    fetch-registry: false         # Server không tải registry về
+  server:
+    wait-time-in-ms-when-sync-empty: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,5 @@
+CREATE DATABASE users_db;
+CREATE DATABASE boards_db;
+CREATE DATABASE tasks_db;
+CREATE DATABASE notifs_db;
+

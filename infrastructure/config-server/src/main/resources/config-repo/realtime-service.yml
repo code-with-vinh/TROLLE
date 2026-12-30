@@ -1,0 +1,21 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: realtime-service
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+jwt:
+  secret: ${JWT_SECRET:dGhpcyBpcyBhIHNlY3JldCBrZXkgdGhhdCBpcyBsb25nIGVub3VnaA==}
+
+realtime:
+  websocket:
+    allowed-origin-patterns:
+      - ${REALTIME_ALLOWED_ORIGIN_PATTERN:*}
+  board:
+    enforce-subscription-permission: ${REALTIME_ENFORCE_BOARD_PERMISSION:true}

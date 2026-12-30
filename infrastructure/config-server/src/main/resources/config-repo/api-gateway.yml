@@ -1,0 +1,89 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+      routes:
+        # Authenticated auth sub-paths must be matched BEFORE the public
+        # /api/v1/auth/** route so the JWT is translated into X-User-Id.
+        - id: user-service-auth-secured
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/auth/2fa/**,/api/v1/auth/sessions/**,/api/v1/auth/audit-log
+          filters:
+            - name: JwtAuthFilter
+
+        - id: user-service-auth
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/auth/**
+
+        - id: public-boards
+          uri: lb://board-service
+          predicates:
+            - Path=/api/v1/public/boards/**
+
+        - id: public-tasks
+          uri: lb://task-service
+          predicates:
+            - Path=/api/v1/public/tasks/**
+
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/users/**
+          filters:
+            - name: JwtAuthFilter
+
+        - id: board-service-invitation-decline
+          uri: lb://board-service
+          predicates:
+            - Path=/api/v1/boards/invitations/decline,/api/v1/boards/invitations/status
+
+
+        - id: board-service
+          uri: lb://board-service
+          predicates:
+            - Path=/api/v1/boards/**
+          filters:
+            - name: JwtAuthFilter
+
+        - id: task-service
+          uri: lb://task-service
+          predicates:
+            - Path=/api/v1/tasks/**
+          filters:
+            - name: JwtAuthFilter
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/v1/notifications/**
+          filters:
+            - name: JwtAuthFilter
+
+        - id: realtime-service-ws
+          uri: lb:ws://realtime-service
+          predicates:
+            - Path=/ws/**
+
+jwt:
+  secret: ${JWT_SECRET:dGhpcyBpcyBhIHNlY3JldCBrZXkgdGhhdCBpcyBsb25nIGVub3VnaA==}

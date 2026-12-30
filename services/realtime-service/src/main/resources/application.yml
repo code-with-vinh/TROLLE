@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: realtime-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      client:
+        config:
+          default:
+            connectTimeout: 3000
+            readTimeout: 5000
+            loggerLevel: BASIC
+
+jwt:
+  secret: ${JWT_SECRET:dGhpcyBpcyBhIHNlY3JldCBrZXkgdGhhdCBpcyBsb25nIGVub3VnaA==}
+
+realtime:
+  websocket:
+    allowed-origin-patterns:
+      - ${REALTIME_ALLOWED_ORIGIN_PATTERN:*}
+  board:
+    enforce-subscription-permission: ${REALTIME_ENFORCE_BOARD_PERMISSION:true}
